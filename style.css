@@ -1,0 +1,734 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", Arial, Sans-Serif;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #d4af37 0%, #f4e5c3 100%);
+    border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #f4e5c3 0%, #d4af37 100%);
+}
+
+body {
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(244, 229, 195, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.bg-blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.bg-blur.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.cursor-pointer:hover {
+    transform: scale(1.05);
+}
+
+.header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    background: rgba(26, 26, 46, 0.95);
+    align-items: center;
+    padding: 0.8rem 2rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 10;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+}
+
+.header h1 {
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, #d4af37 0%, #f4e5c3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+}
+
+.header .riwayat-icon {
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    column-gap: 6px;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+    color: #1a1a2e;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    font-weight: 600;
+}
+
+.header .riwayat-icon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+    background: linear-gradient(135deg, #f4e5c3 0%, #d4af37 100%);
+}
+
+.header .riwayat-icon:active {
+    transform: translateY(0);
+}
+
+.textkalkulator {
+    width: 100%;
+    min-height: 70px;
+    padding: 1rem 2rem;
+    background: rgba(26, 26, 46, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.textkalkulator input {
+    font-size: 1.6rem;
+    font-weight: 700;
+    width: 100%;
+    height: 100%;
+    text-align: end;
+    background: transparent;
+    outline: none;
+    border: none;
+    color: #f4e5c3;
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+}
+
+.textkalkulator input::placeholder {
+    color: rgba(244, 229, 195, 0.4);
+}
+
+.output {
+    padding: 0.3rem 2rem 0.8rem;
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+.output input {
+    font-size: 1.3rem;
+    text-align: end;
+    font-weight: 900;
+    color: #d4af37;
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);
+}
+
+.input {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    width: 100%;
+    gap: 6px;
+    padding: 0.5rem 1.5rem 1rem;
+    margin-top: auto;
+}
+
+.input .input-item {
+    background: rgba(26, 26, 46, 0.8);
+    padding: 0.65rem 0;
+    border-radius: 14px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-top: 6px;
+    user-select: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(212, 175, 55, 0.2);
+    color: #f4e5c3;
+}
+
+.input .input-item:hover:not(#second_btn):not(:disabled) {
+    background: linear-gradient(135deg, #2c2c54 0%, #1a1a2e 100%);
+    color: #d4af37;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+    border-color: #d4af37;
+}
+
+.input .angka {
+    background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%) !important;
+    color: #1a1a2e !important;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    border-color: transparent;
+}
+
+.input .angka:hover {
+    background: linear-gradient(135deg, #f4e5c3 0%, #d4af37 100%) !important;
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5) !important;
+    color: #1a1a2e !important;
+}
+
+.input .operator.blue-text {
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+    color: #d4af37;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(15, 52, 96, 0.5);
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+.input .operator.blue-text:hover {
+    background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+    border-color: #d4af37;
+}
+
+.input .input-item:active:not(:disabled) {
+    transform: scale(0.92) translateY(3px) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+    transition: all 0.1s ease !important;
+}
+
+.input .angka:active {
+    transform: scale(0.92) translateY(3px) !important;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.2) !important;
+}
+
+.input .hapus-semua,
+.input .hapus-satu,
+.input .balik {
+    background: linear-gradient(135deg, #c9302c 0%, #8b1a1a 100%);
+    color: #f4e5c3;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(201, 48, 44, 0.4);
+    border-color: transparent;
+}
+
+.input .hapus-semua:hover,
+.input .hapus-satu:hover,
+.input .balik:hover {
+    background: linear-gradient(135deg, #e74c3c 0%, #c9302c 100%);
+    box-shadow: 0 8px 25px rgba(231, 76, 60, 0.5);
+}
+
+#second_btn {
+    background: rgba(26, 26, 46, 0.8);
+    color: #d4af37;
+    font-weight: 700;
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+#second_btn.active {
+    background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%) !important;
+    color: #1a1a2e !important;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    border-color: transparent;
+}
+
+#second_btn:hover {
+    background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+    color: #1a1a2e;
+    border-color: transparent;
+}
+
+.input .input-item:disabled {
+    background: rgba(26, 26, 46, 0.4) !important;
+    color: rgba(244, 229, 195, 0.2) !important;
+    cursor: not-allowed;
+    box-shadow: none;
+    border-color: rgba(212, 175, 55, 0.1);
+}
+
+#riwayat {
+    height: 550px;
+    width: 500px;
+    position: absolute;
+    top: 50%;
+    right: 30px;
+    background: rgba(26, 26, 46, 0.98);
+    transform: translate(600px, -50%);
+    padding: 25px 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    z-index: 51;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(212, 175, 55, 0.3);
+}
+
+#riwayat.active {
+    transform: translate(0, -50%);
+}
+
+#riwayat .header-riwayat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+}
+
+#riwayat .header-riwayat div h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #d4af37 0%, #f4e5c3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+#riwayat .header-riwayat div p {
+    font-size: 0.75rem;
+    color: rgba(244, 229, 195, 0.6);
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+#riwayat .header-riwayat #close-riwayat {
+    font-size: 2rem;
+    cursor: pointer;
+    color: #d4af37;
+    transition: all 0.3s ease;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+#riwayat .header-riwayat #close-riwayat:hover {
+    background: rgba(212, 175, 55, 0.2);
+    transform: rotate(90deg);
+}
+
+#riwayat .fiture-riwayat {
+    display: flex;
+    justify-content: end;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+#riwayat .fiture-riwayat div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #c9302c 0%, #8b1a1a 100%);
+    color: #f4e5c3;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(201, 48, 44, 0.4);
+    font-weight: 600;
+}
+
+#riwayat .fiture-riwayat div:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(231, 76, 60, 0.5);
+    background: linear-gradient(135deg, #e74c3c 0%, #c9302c 100%);
+}
+
+#riwayat .body-riwayat {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 15px;
+    padding-right: 5px;
+}
+
+#riwayat .body-riwayat ul {
+    list-style: none;
+}
+
+#riwayat .body-riwayat ul li {
+    background: rgba(15, 52, 96, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(212, 175, 55, 0.2);
+}
+
+#riwayat .body-riwayat ul li:hover {
+    background: rgba(15, 52, 96, 0.5);
+    border-color: #d4af37;
+    transform: translateX(-5px);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+}
+
+#riwayat .body-riwayat ul li div h3 {
+    font-size: 16px;
+    color: rgba(244, 229, 195, 0.8);
+    margin-bottom: 5px;
+}
+
+#riwayat .body-riwayat ul li div h4 {
+    color: #d4af37;
+    font-size: 20px;
+    font-weight: 800;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 5px;
+    max-width: 100%;
+}
+
+#riwayat .body-riwayat ul li div h4::-webkit-scrollbar {
+    height: 5px;
+}
+
+#riwayat .body-riwayat ul li div h4::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+#riwayat .body-riwayat ul li div h4::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #d4af37 0%, #f4e5c3 100%);
+    border-radius: 10px;
+}
+
+#riwayat .body-riwayat ul li div h4::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #f4e5c3 0%, #d4af37 100%);
+}
+
+#riwayat .body-riwayat ul li i {
+    color: #c9302c;
+    font-size: 1.3rem;
+    padding: 8px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+#riwayat .body-riwayat ul li i:hover {
+    background: rgba(201, 48, 44, 0.2);
+    transform: scale(1.2);
+}
+
+.not_found_text {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 600;
+    color: #d4af37;
+    font-size: 1rem;
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+}
+
+/* Styling untuk text "Belum ada riwayat perhitungan" */
+.not_found {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 600;
+    color: #d4af37;
+    font-size: 1rem;
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+}
+
+/* Animasi loading untuk transisi */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#riwayat .body-riwayat ul li {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    #riwayat {
+        width: 90%;
+        right: 5%;
+    }
+    
+    .input {
+        gap: 6px;
+        padding: 0 1rem 1rem;
+    }
+    
+    .input .input-item {
+        padding: 0.7rem 0;
+        font-size: 0.95rem;
+    }
+}
+
+/* ============================================ */
+/* PENAMBAHAN CSS UNTUK IMPROVEMENT */
+/* ============================================ */
+
+/* Hilangkan spinner untuk input number */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Focus states untuk accessibility (keyboard navigation) */
+.input .input-item:focus-visible {
+    outline: 3px solid #d4af37;
+    outline-offset: 3px;
+    z-index: 2;
+}
+
+.header .riwayat-icon:focus-visible {
+    outline: 3px solid #d4af37;
+    outline-offset: 2px;
+}
+
+#riwayat .header-riwayat #close-riwayat:focus-visible {
+    outline: 3px solid #d4af37;
+    outline-offset: 2px;
+}
+
+#riwayat .fiture-riwayat div:focus-visible {
+    outline: 3px solid #d4af37;
+    outline-offset: 2px;
+}
+
+/* Touch device optimization - tombol lebih besar untuk touchscreen */
+@media (hover: none) and (pointer: coarse) {
+    .input .input-item {
+        padding: 0.85rem 0;
+        font-size: 1rem;
+        min-height: 50px;
+    }
+    
+    .header .riwayat-icon {
+        padding: 0.7rem 1.2rem;
+        font-size: 1.05rem;
+    }
+    
+    #riwayat .header-riwayat #close-riwayat {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* Responsive untuk layar sangat kecil (320px - 480px) */
+@media (max-width: 480px) {
+    .header {
+        padding: 0.6rem 1rem;
+    }
+    
+    .header h1 {
+        font-size: 1.2rem;
+    }
+    
+    .header .riwayat-icon {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+        column-gap: 4px;
+    }
+    
+    .textkalkulator {
+        min-height: 60px;
+        padding: 0.8rem 1rem;
+    }
+    
+    .textkalkulator input {
+        font-size: 1.3rem;
+    }
+    
+    .output {
+        padding: 0.3rem 1rem 0.6rem;
+        margin-top: 1rem;
+    }
+    
+    .output input {
+        font-size: 1.1rem;
+    }
+    
+    .input {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        padding: 0.5rem 0.8rem 0.8rem;
+    }
+    
+    .input .input-item {
+        padding: 0.75rem 0;
+        font-size: 0.85rem;
+    }
+    
+    #riwayat {
+        width: 95%;
+        right: 2.5%;
+        height: 500px;
+        padding: 20px;
+    }
+    
+    #riwayat .header-riwayat div h1 {
+        font-size: 1.2rem;
+    }
+    
+    #riwayat .body-riwayat ul li {
+        padding: 12px 15px;
+    }
+    
+    #riwayat .body-riwayat ul li div h3 {
+        font-size: 14px;
+    }
+    
+    #riwayat .body-riwayat ul li div h4 {
+        font-size: 18px;
+    }
+}
+
+/* Landscape mode untuk mobile - tinggi layar terbatas */
+@media (max-height: 500px) and (orientation: landscape) {
+    .textkalkulator {
+        min-height: 50px;
+        padding: 0.5rem 1.5rem;
+    }
+    
+    .textkalkulator input {
+        font-size: 1.2rem;
+    }
+    
+    .output {
+        margin-top: 0.5rem;
+        padding: 0.2rem 1.5rem 0.5rem;
+    }
+    
+    .output input {
+        font-size: 1rem;
+    }
+    
+    .input {
+        padding: 0.3rem 1rem 0.5rem;
+        gap: 4px;
+    }
+    
+    .input .input-item {
+        padding: 0.5rem 0;
+        font-size: 0.85rem;
+        margin-top: 4px;
+    }
+    
+    #riwayat {
+        height: 90vh;
+        width: 400px;
+    }
+}
+
+/* Tablet - medium screens */
+@media (min-width: 481px) and (max-width: 768px) {
+    .input {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    
+    #riwayat {
+        width: 85%;
+        right: 7.5%;
+    }
+}
+
+/* Animasi slide up untuk item riwayat yang baru ditambahkan */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#riwayat .body-riwayat ul li.new-item {
+    animation: slideInUp 0.4s ease;
+}
+
+/* Smooth scroll untuk body riwayat */
+#riwayat .body-riwayat {
+    scroll-behavior: smooth;
+}
+
+/* Prevent text selection pada tombol */
+.input .input-item,
+.header .riwayat-icon,
+#riwayat .fiture-riwayat div,
+#riwayat .header-riwayat #close-riwayat {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Loading state untuk tombol */
+.input .input-item.loading {
+    pointer-events: none;
+    opacity: 0.6;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* Hover effect untuk desktop yang lebih halus */
+@media (hover: hover) and (pointer: fine) {
+    .input .input-item {
+        will-change: transform, box-shadow;
+    }
+    
+    .cursor-pointer {
+        will-change: transform;
+    }
+}
